@@ -1,1 +1,137 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#090909">
+  <title>Muhammad Fahri | Personal CV</title>
+  <style>
+    :root{--bg:#090909;--panel:#111;--panel2:#171717;--line:#2b2b2b;--muted:#a3a3a3;--white:#f5f5f5;--soft:#d5d5d5}
+    *{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:var(--bg);color:var(--white);font-family:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;line-height:1.6}
+    a{color:inherit;text-decoration:none}.wrap{width:min(1120px,92%);margin:auto}
+    header{position:sticky;top:0;z-index:10;background:#090909dc;backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
+    nav{height:72px;display:flex;align-items:center;justify-content:space-between;gap:20px}.brand{font-size:14px;letter-spacing:.18em;font-weight:800}.brand span{color:#888}
+    .navlinks{display:flex;gap:24px;font-size:12px;color:#bbb}.navlinks a:hover{color:white}.navright{display:flex;align-items:center;gap:10px}
+    .btn{border:1px solid #555;background:transparent;color:white;padding:10px 15px;border-radius:3px;font-size:11px;letter-spacing:.08em;text-transform:uppercase;cursor:pointer;transition:.25s}
+    .btn:hover{background:white;color:#090909;border-color:white}.btn.fill{background:white;color:#090909;border-color:white}
+    .hero{padding:78px 0 58px;display:grid;grid-template-columns:1.3fr .7fr;gap:55px;align-items:center;min-height:440px}
+    .eyebrow{font-size:10px;letter-spacing:.25em;text-transform:uppercase;color:#aaa;display:flex;align-items:center;gap:12px}.eyebrow:before{content:"";width:30px;height:1px;background:#aaa}
+    h1{font-size:clamp(44px,7vw,82px);line-height:.98;letter-spacing:-.065em;margin:22px 0 18px;font-weight:750}
+    h1 span{color:#777}.lead{color:#b8b8b8;max-width:610px;font-size:15px}
+    .hero-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:28px}
+    .profile-wrap{justify-self:end;width:min(100%,300px);position:relative}
+    .profile-frame{aspect-ratio:4/5;background:linear-gradient(145deg,#292929,#101010);border:1px solid #3b3b3b;display:grid;place-items:center;overflow:hidden;position:relative}
+    .profile-frame img{width:100%;height:100%;object-fit:cover;display:none}.placeholder{text-align:center;color:#888}.placeholder strong{display:block;font-size:74px;line-height:1;color:#eee;letter-spacing:-.08em}.placeholder small{font-size:9px;letter-spacing:.2em;text-transform:uppercase}
+    .photo-tools{display:flex;justify-content:space-between;align-items:center;margin-top:10px;color:#777;font-size:10px;letter-spacing:.12em;text-transform:uppercase}
+    section{padding:58px 0;border-top:1px solid var(--line)}.section-head{display:flex;justify-content:space-between;align-items:end;margin-bottom:28px;gap:20px}
+    .section-kicker{color:#888;font-size:10px;letter-spacing:.2em;text-transform:uppercase}.section-title{font-size:30px;letter-spacing:-.04em;margin:4px 0 0}
+    .section-note{font-size:12px;color:#888;max-width:260px}
+    .about-grid{display:grid;grid-template-columns:1fr 1fr;gap:38px}.about-copy{font-size:15px;color:#c3c3c3;max-width:650px}.facts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+    .fact{padding:17px;background:var(--panel);border:1px solid var(--line)}.fact small{display:block;color:#888;font-size:9px;text-transform:uppercase;letter-spacing:.15em}.fact b{display:block;font-size:13px;margin-top:5px;font-weight:600}
+    .timeline{display:grid;grid-template-columns:1fr 1fr;gap:14px}.item{background:var(--panel);border:1px solid var(--line);padding:22px;position:relative;transition:.25s}.item:hover{border-color:#777;transform:translateY(-3px)}
+    .item-top{display:flex;justify-content:space-between;gap:15px;align-items:start}.item h3{margin:0;font-size:16px}.date{color:#888;font-size:10px;white-space:nowrap}.item p{color:#aaa;font-size:13px;margin:10px 0 0}.item ul{padding-left:17px;color:#aaa;font-size:12px;margin:12px 0 0}.item li{margin:5px 0}
+    .skills{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.skill-group{padding:20px;background:var(--panel);border:1px solid var(--line)}.skill-group h3{font-size:13px;margin:0 0 14px}.tags{display:flex;flex-wrap:wrap;gap:7px}.tag{border:1px solid #393939;color:#ccc;padding:6px 9px;font-size:10px;border-radius:2px}
+    .bottom-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}.contact-card{background:#f2f2f2;color:#111;padding:28px}.contact-card h3{font-size:25px;letter-spacing:-.04em;margin:0 0 10px}.contact-card p{font-size:13px;color:#555}.contact-line{padding:12px 0;border-top:1px solid #ccc;font-size:12px;display:flex;justify-content:space-between;gap:12px}.contact-line span:first-child{color:#777}
+    .extra-card{background:var(--panel);border:1px solid var(--line);padding:28px}.extra-card h3{margin:0 0 14px;font-size:16px}.extra-card p{font-size:13px;color:#aaa}
+    footer{padding:25px 0;color:#777;font-size:10px;letter-spacing:.12em;text-transform:uppercase;display:flex;justify-content:space-between;gap:10px}
+    .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease,transform .7s ease}.reveal.show{opacity:1;transform:none}
+    @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;gap:35px;padding:55px 0}.profile-wrap{justify-self:start;width:220px}.about-grid,.timeline,.bottom-grid{grid-template-columns:1fr}.skills{grid-template-columns:1fr 1fr}.section-head{align-items:start;flex-direction:column}.section-note{max-width:none}}
+    @media(max-width:430px){.skills{grid-template-columns:1fr}.hero{min-height:auto}h1{font-size:52px}.section-title{font-size:26px}.navright .btn{padding:9px 10px;font-size:9px}}
+    @media print{header,.hero-actions,.photo-tools,.navright,footer{display:none!important}body{background:white;color:#111}.wrap{width:100%}section{break-inside:avoid;border-color:#ddd;padding:25px 0}.hero{min-height:0;padding:20px 0}.lead,.about-copy,.item p,.item ul,.extra-card p{color:#333}.item,.fact,.skill-group,.extra-card{background:white;border-color:#ccc;color:#111}.tag{color:#222;border-color:#aaa}.contact-card{border:1px solid #aaa}.profile-frame{max-width:170px}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+<header>
+  <div class="wrap"><nav>
+    <a class="brand" href="#home">MF<span>.</span> / PORTFOLIO</a>
+    <div class="navlinks"><a href="#about">Tentang</a><a href="#education">Pendidikan</a><a href="#experience">Pengalaman</a><a href="#skills">Keahlian</a><a href="#contact">Kontak</a></div>
+    <div class="navright"><button class="btn" onclick="window.print()">Unduh / Cetak CV</button></div>
+  </nav></div>
+</header>
+<main class="wrap" id="home">
+  <div class="hero">
+    <div>
+      <div class="eyebrow">Personal profile · Curriculum vitae</div>
+      <h1>Muhammad<br><span>Fahri.</span></h1>
+      <div style="font-size:12px;letter-spacing:.14em;color:#ddd;text-transform:uppercase">Siswa Teknik Komputer & Jaringan</div>
+      <p class="lead">Memiliki minat dalam teknologi informasi, khususnya jaringan komputer dan perangkat keras. Terbiasa bekerja dalam tim, teliti, disiplin, serta memiliki pengalaman di lingkungan operasional restoran.</p>
+      <div class="hero-actions"><a class="btn fill" href="#about">Jelajahi profil</a><a class="btn" href="#contact">Hubungi saya</a></div>
+    </div>
+    <div class="profile-wrap">
+      <div class="profile-frame">
+        <div class="placeholder" id="placeholder"><strong>MF</strong><small>Profile photograph</small></div>
+        <img id="profileImage" alt="Foto profil Muhammad Fahri">
+      </div>
+      <div class="photo-tools"><span>Profile / 01</span><label class="btn" for="photoInput">Tambah foto</label><input id="photoInput" type="file" accept="image/*" hidden></div>
+    </div>
+  </div>
 
+  <section id="about" class="reveal">
+    <div class="section-head"><div><div class="section-kicker">01 / Introduction</div><h2 class="section-title">Tentang Saya</h2></div><div class="section-note">Profil singkat dan informasi dasar</div></div>
+    <div class="about-grid">
+      <p class="about-copy">Saya merupakan siswa SMK Bina Mandiri Multimedia jurusan Teknik Komputer dan Jaringan (TKJ). Saya memiliki ketertarikan pada konfigurasi jaringan, perangkat keras komputer, dan teknologi informasi. Selain belajar di bidang TKJ, saya juga memiliki pengalaman kerja lebih dari satu tahun sebagai staf part-time restoran, dengan tugas di bagian pelayanan dan operasional dapur.</p>
+      <div class="facts">
+        <div class="fact"><small>Nama</small><b>Muhammad Fahri</b></div>
+        <div class="fact"><small>Bidang</small><b>Teknik Komputer & Jaringan</b></div>
+        <div class="fact"><small>Sekolah</small><b>SMK Bina Mandiri Multimedia</b></div>
+        <div class="fact"><small>Domisili</small><b>Cileungsi, Bogor</b></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="education" class="reveal">
+    <div class="section-head"><div><div class="section-kicker">02 / Academic</div><h2 class="section-title">Pendidikan</h2></div></div>
+    <div class="item">
+      <div class="item-top"><h3>SMK Bina Mandiri Multimedia</h3><span class="date">2025 – Sekarang</span></div>
+      <p>Program keahlian Teknik Komputer dan Jaringan (TKJ). Mempelajari dasar jaringan komputer, konfigurasi perangkat jaringan, serta sistem operasi.</p>
+    </div>
+  </section>
+
+  <section id="experience" class="reveal">
+    <div class="section-head"><div><div class="section-kicker">03 / Experience</div><h2 class="section-title">Pengalaman</h2></div><div class="section-note">Pengalaman kerja dan organisasi</div></div>
+    <div class="timeline">
+      <article class="item"><div class="item-top"><h3>Staf Part-time Restoran</h3><span class="date">1 Tahun lebih</span></div><p>Menangani pekerjaan pelayanan pelanggan sekaligus membantu kegiatan operasional dapur.</p><ul><li>Memberikan pelayanan dan membantu penyajian pesanan.</li><li>Membantu persiapan bahan makanan dan operasional dapur.</li><li>Menjaga kebersihan area pelayanan maupun dapur.</li><li>Bekerja sama dengan tim dalam lingkungan kerja yang dinamis.</li></ul></article>
+      <article class="item"><div class="item-top"><h3>Bendahara Kelas</h3><span class="date">Organisasi kelas</span></div><p>Mengelola administrasi dan pencatatan keuangan kelas secara tertib dan transparan.</p><ul><li>Mencatat pemasukan dan pengeluaran.</li><li>Membuat rekapitulasi pembayaran berkala.</li><li>Menjaga transparansi keuangan kelas.</li></ul></article>
+    </div>
+  </section>
+
+  <section id="skills" class="reveal">
+    <div class="section-head"><div><div class="section-kicker">04 / Capabilities</div><h2 class="section-title">Keahlian</h2></div><div class="section-note">Teknis, personal, dan bahasa</div></div>
+    <div class="skills">
+      <div class="skill-group"><h3>Technical Skills</h3><div class="tags"><span class="tag">IP Address</span><span class="tag">Cisco Packet Tracer</span><span class="tag">VLAN & Trunk</span><span class="tag">Konfigurasi Router</span><span class="tag">MikroTik</span><span class="tag">Instalasi Jaringan</span><span class="tag">Crimping UTP/RJ45</span><span class="tag">Debian</span></div></div>
+      <div class="skill-group"><h3>Personal Skills</h3><div class="tags"><span class="tag">Komunikasi</span><span class="tag">Kerja Sama Tim</span><span class="tag">Manajemen Waktu</span><span class="tag">Disiplin</span><span class="tag">Adaptasi</span><span class="tag">Ketelitian</span><span class="tag">Pemecahan Masalah</span></div></div>
+      <div class="skill-group"><h3>Languages & Awards</h3><div class="tags"><span class="tag">Bahasa Indonesia</span><span class="tag">Bahasa Inggris Dasar</span><span class="tag">Juara 1 Pioneering</span><span class="tag">Hafalan Al-Qur'an 3 Juz</span></div></div>
+    </div>
+  </section>
+
+  <section id="contact" class="reveal">
+    <div class="section-head"><div><div class="section-kicker">05 / Get in touch</div><h2 class="section-title">Kontak</h2></div></div>
+    <div class="bottom-grid">
+      <div class="contact-card"><h3>Mari terhubung.</h3><p>Terbuka untuk kesempatan belajar, pengalaman kerja, dan kolaborasi yang relevan.</p>
+        <div class="contact-line"><span>Email</span><b>Isi alamat email</b></div>
+        <div class="contact-line"><span>Telepon</span><b>Isi nomor kontak</b></div>
+        <div class="contact-line"><span>Lokasi</span><b>Cileungsi, Bogor</b></div>
+      </div>
+      <div class="extra-card"><h3>Prestasi & karakter</h3><p>Juara 1 lomba pioneering tingkat sekolah (SMP). Memiliki pengalaman mengelola tanggung jawab sebagai bendahara kelas dan bekerja dalam tim operasional restoran.</p><p style="margin-top:22px;color:#eee">“Terus belajar, bertanggung jawab, dan berkembang melalui pengalaman.”</p></div>
+    </div>
+  </section>
+</main>
+<footer class="wrap"><span>© 2026 Muhammad Fahri</span><span>Monochrome personal profile</span></footer>
+<script>
+  const photoInput=document.getElementById('photoInput');
+  const profileImage=document.getElementById('profileImage');
+  const placeholder=document.getElementById('placeholder');
+  photoInput.addEventListener('change',e=>{
+    const file=e.target.files && e.target.files[0];
+    if(!file)return;
+    const reader=new FileReader();
+    reader.onload=()=>{profileImage.src=reader.result;profileImage.style.display='block';placeholder.style.display='none';};
+    reader.readAsDataURL(file);
+  });
+  const observer=new IntersectionObserver(entries=>{
+    entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}});
+  },{threshold:.12});
+  document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
+</script>
+</body>
+  </html>

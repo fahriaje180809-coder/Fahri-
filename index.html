@@ -59,10 +59,11 @@
     </div>
     <div class="profile-wrap">
       <div class="profile-frame">
-        <div class="placeholder" id="placeholder"><strong>MF</strong><small>Profile photograph</small></div>
-        <img id="profileImage" alt="Foto profil Muhammad Fahri">
+        <img id="profileImage" src="profil.jpg" alt="Foto profil Muhammad Fahri"
+             onerror="this.style.display='none';document.getElementById('photoFallback').style.display='grid'">
+        <div class="placeholder" id="photoFallback" style="display:none"><strong>MF</strong><small>Letakkan profil.jpg di folder yang sama</small></div>
       </div>
-      <div class="photo-tools"><span>Profile / 01</span><label class="btn" for="photoInput">Tambah foto</label><input id="photoInput" type="file" accept="image/*" hidden></div>
+      <div class="photo-tools"><span>Profile / 01</span><span>profil.jpg</span></div>
     </div>
   </div>
 
@@ -108,8 +109,8 @@
     <div class="section-head"><div><div class="section-kicker">05 / Get in touch</div><h2 class="section-title">Kontak</h2></div></div>
     <div class="bottom-grid">
       <div class="contact-card"><h3>Mari terhubung.</h3><p>Terbuka untuk kesempatan belajar, pengalaman kerja, dan kolaborasi yang relevan.</p>
-        <div class="contact-line"><span>Email</span><b>Isi alamat email</b></div>
-        <div class="contact-line"><span>Telepon</span><b>Isi nomor kontak</b></div>
+        <div class="contact-line"><span>Email</span><b>fahri180809@gmail.com</b></div>
+        <div class="contact-line"><span>Telepon</span><b>083153144350</b></div>
         <div class="contact-line"><span>Lokasi</span><b>Cileungsi, Bogor</b></div>
       </div>
       <div class="extra-card"><h3>Prestasi & karakter</h3><p>Juara 1 lomba pioneering tingkat sekolah (SMP). Memiliki pengalaman mengelola tanggung jawab sebagai bendahara kelas dan bekerja dalam tim operasional restoran.</p><p style="margin-top:22px;color:#eee">“Terus belajar, bertanggung jawab, dan berkembang melalui pengalaman.”</p></div>
@@ -118,20 +119,10 @@
 </main>
 <footer class="wrap"><span>© 2026 Muhammad Fahri</span><span>Monochrome personal profile</span></footer>
 <script>
-  const photoInput=document.getElementById('photoInput');
-  const profileImage=document.getElementById('profileImage');
-  const placeholder=document.getElementById('placeholder');
-  photoInput.addEventListener('change',e=>{
-    const file=e.target.files && e.target.files[0];
-    if(!file)return;
-    const reader=new FileReader();
-    reader.onload=()=>{profileImage.src=reader.result;profileImage.style.display='block';placeholder.style.display='none';};
-    reader.readAsDataURL(file);
-  });
   const observer=new IntersectionObserver(entries=>{
     entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('show');observer.unobserve(entry.target);}});
   },{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>observer.observe(el));
 </script>
 </body>
-  </html>
+                                                                                    <
